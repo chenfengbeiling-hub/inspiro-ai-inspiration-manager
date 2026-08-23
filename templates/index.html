@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiro - AI 灵感管理与选题推荐</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">✨</div>
+                <div class="logo-text">
+                    <span class="logo-name">Inspiro</span>
+                    <span class="logo-tag">AI 灵感管理与选题推荐</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="notificationBtn" title="通知">
+                    🔔
+                    <span class="badge-dot" id="notifBadge" style="display:none"></span>
+                </button>
+                <button class="icon-btn" id="themeToggle" title="切换主题">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+                <a class="github-link" href="https://github.com" target="_blank" rel="noopener">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+        <div class="tabs-inner">
+            <button class="tab active" data-tab="capture">
+                💡 灵感记录
+            </button>
+            <button class="tab" data-tab="library">
+                📚 灵感库
+                <span class="tab-badge" id="libraryBadge"></span>
+            </button>
+            <button class="tab" data-tab="topics">
+                🎯 选题推荐
+                <span class="tab-badge new" id="topicsBadge"></span>
+            </button>
+            <button class="tab" data-tab="settings">
+                ⚙️ 设置
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Tab: Capture -->
+        <section class="tab-content active" id="tab-capture">
+            <div class="capture-layout">
+                <!-- Quick Capture -->
+                <div class="panel capture-panel">
+                    <div class="panel-header">
+                        <h2>⚡ 快速记录灵感</h2>
+                    </div>
+                    <div class="capture-form">
+                        <input type="text" id="inspirationTitle" class="input"
+                               placeholder="标题（可选）" maxlength="100">
+                        <textarea id="inspirationContent" class="input textarea"
+                                  placeholder="随时记录你的灵感、想法、观察...
+
+支持中英文，AI 会自动分类并提取关键词 ✨"
+                                  maxlength="5000"></textarea>
+                        <div class="capture-actions">
+                            <span class="char-count" id="charCount">0 / 5000</span>
+                            <button class="btn btn-primary" id="saveInspirationBtn">
+                                ✨ 记录灵感
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classification Result -->
+                <div class="panel result-panel" id="classificationResult" style="display:none">
+                    <div class="panel-header">
+                        <h2>🤖 AI 分类结果</h2>
+                    </div>
+                    <div class="classification-content">
+                        <div class="classification-main">
+                            <span class="category-chip" id="resultCategory">
+                                <span class="cat-icon">📝</span>
+                                <span class="cat-name">其他</span>
+                            </span>
+                            <div class="confidence-wrap">
+                                <div class="confidence-track">
+                                    <div class="confidence-fill" id="resultConfidence"></div>
+                                </div>
+                                <span class="confidence-text" id="confidenceText">置信度 0%</span>
+                            </div>
+                        </div>
+                        <div class="tags-wrap" id="resultTags"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Inspirations -->
+            <div class="panel recent-panel">
+                <div class="panel-header">
+                    <h2>🕐 最近记录</h2>
+                    <button class="btn btn-sm btn-ghost" id="viewAllBtn">查看全部 →</button>
+                </div>
+                <div class="recent-list" id="recentList">
+                    <div class="empty-state">
+                        <p>还没有灵感记录</p>
+                        <span>在上方输入你的第一个灵感吧！</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab: Library -->
+        <section class="tab-content" id="tab-library">
+            <div class="library-controls">
+                <input type="text" id="searchInput" class="input search-input"
+                       placeholder="🔍 搜索灵感...">
+                <select id="categoryFilter" class="input select-input">
+                    <option value="全部">全部分类</option>
+                </select>
+            </div>
+
+            <!-- Category Overview -->
+            <div class="category-overview" id="categoryOverview"></div>
+
+            <div class="library-list" id="libraryList"></div>
+
+            <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+                <button class="btn btn-secondary" id="loadMoreBtn">加载更多</button>
+            </div>
+        </section>
+
+        <!-- Tab: Topics -->
+        <section class="tab-content" id="tab-topics">
+            <div class="topics-header">
+                <div class="topics-header-text">
+                    <h2>🎯 内容选题推荐</h2>
+                    <p>AI 基于你的灵感自动生成创作选题，定期推送新建议</p>
+                </div>
+                <button class="btn btn-primary" id="generateTopicsBtn">
+                    🔄 手动生成选题
+                </button>
+            </div>
+
+            <div class="topics-filters">
+                <button class="filter-btn active" data-filter="new">🆕 新推荐</button>
+                <button class="filter-btn" data-filter="approved">✅ 已采纳</button>
+                <button class="filter-btn" data-filter="used">📝 已使用</button>
+                <button class="filter-btn" data-filter="rejected">❌ 已忽略</button>
+                <button class="filter-btn" data-filter="">全部</button>
+            </div>
+
+            <div class="topics-list" id="topicsList"></div>
+        </section>
+
+        <!-- Tab: Settings -->
+        <section class="tab-content" id="tab-settings">
+            <div class="settings-layout">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>🔄 自动推送设置</h2>
+                    </div>
+                    <div class="settings-content">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label>启用自动推送</label>
+                                <span class="setting-desc">系统将定期自动生成新的选题建议</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="autoPushEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label>推送间隔（小时）</label>
+                                <span class="setting-desc">每隔多久自动生成一次选题</span>
+                            </div>
+                            <select id="pushInterval" class="input select-sm">
+                                <option value="1">1 小时</option>
+                                <option value="3">3 小时</option>
+                                <option value="6" selected>6 小时</option>
+                                <option value="12">12 小时</option>
+                                <option value="24">24 小时</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label>每次生成选题数</label>
+                                <span class="setting-desc">单次推送生成的选题数量上限</span>
+                            </div>
+                            <select id="topicsPerPush" class="input select-sm">
+                                <option value="3">3 个</option>
+                                <option value="5" selected>5 个</option>
+                                <option value="10">10 个</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label>生成选题最少灵感数</label>
+                                <span class="setting-desc">某分类至少积累多少条灵感才生成选题</span>
+                            </div>
+                            <select id="minInspirations" class="input select-sm">
+                                <option value="2" selected>2 条</option>
+                                <option value="3">3 条</option>
+                                <option value="5">5 条</option>
+                            </select>
+                        </div>
+                        <div class="settings-save">
+                            <button class="btn btn-primary" id="saveSettingsBtn">保存设置</button>
+                            <button class="btn btn-secondary" id="triggerNowBtn">立即推送一次</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>📊 数据统计</h2>
+                    </div>
+                    <div class="stats-content" id="statsContent"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Notification Modal -->
+    <div class="modal-overlay" id="notifModal" style="display:none">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>🔔 新选题推荐</h3>
+                <button class="icon-btn" id="closeNotifModal">✕</button>
+            </div>
+            <div class="modal-body" id="notifModalBody"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">❤</span> · Inspiro — 让每一个灵感都被看见</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
