@@ -22,7 +22,7 @@
     --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.10);
     --radius: 16px;
     --radius-sm: 10px;
-    --font: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
     --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

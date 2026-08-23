@@ -1,11 +1,13 @@
 # ✨ Inspiro — AI 灵感管理与选题推荐系统
 
+> **English intro**: Inspiro is a lightweight self-hosted inspiration manager for content creators. Capture ideas anytime, and a built-in multilingual AI engine auto-classifies them (10 categories, bilingual Chinese/English), clusters accumulated ideas into content topic suggestions with a 0–100 recommendation score, and a background scheduler auto-pushes new topics via browser notifications. Pure Python + Flask + SQLite, zero external AI APIs required.
+
 > 随时记录灵感 · AI 自动分类 · 智能选题推荐 · 自动推送建议
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.0+-green.svg)](https://flask.palletsprojects.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/chenfengbeiling-hub/inspiro-ai-inspiration-manager/pulls)
 
 Inspiro 是一个轻量级的个人灵感管理工具，专为内容创作者设计。它帮助你：
 
@@ -24,8 +26,8 @@ Inspiro 是一个轻量级的个人灵感管理工具，专为内容创作者设
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/yourusername/inspiro.git
-cd inspiro
+git clone https://github.com/chenfengbeiling-hub/inspiro-ai-inspiration-manager.git
+cd inspiro-ai-inspiration-manager
 
 # 2. 创建虚拟环境（可选但推荐）
 python -m venv venv
@@ -40,6 +42,8 @@ python app.py
 ```
 
 打开浏览器访问 **http://localhost:5000** 即可使用。
+
+> 💡 端口被占用时可用环境变量指定：`PORT=8080 python app.py`（Windows PowerShell：`$env:PORT=8080; python app.py`）
 
 ## ✨ 功能特性
 

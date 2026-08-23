@@ -467,6 +467,7 @@
                             <button class="btn btn-secondary" onclick="updateTopicStatus(${topic.id}, 'used')">📝 标记已使用</button>
                         ` : ''}
                     `}
+                    <button class="action-btn" title="删除" onclick="deleteTopic(${topic.id})">🗑</button>
                 </div>
             `;
             topicsList.appendChild(card);
@@ -486,6 +487,18 @@
             });
             showToast('状态已更新');
             loadTopics();
+        } catch (err) {
+            showToast('❌ ' + err.message);
+        }
+    };
+
+    window.deleteTopic = async function (id) {
+        if (!confirm('确定删除这个选题吗？')) return;
+        try {
+            await api(`/api/topics/${id}`, { method: 'DELETE' });
+            showToast('已删除');
+            loadTopics();
+            updateTopicsBadge();
         } catch (err) {
             showToast('❌ ' + err.message);
         }
@@ -526,13 +539,16 @@
     }
 
     // === New topic notification ===
+    let lastNotifiedCount = -1;
+
     async function checkNewTopics() {
         try {
             const data = await api('/api/topics?status=new&limit=5');
             if (data.total > 0) {
                 notifBadge.style.display = 'block';
-                // Browser notification
-                if ('Notification' in window && Notification.permission === 'granted') {
+                // Browser notification - only when the count actually changed
+                if (data.total !== lastNotifiedCount &&
+                    'Notification' in window && Notification.permission === 'granted') {
                     new Notification('✨ Inspiro 新选题推荐', {
                         body: `你有 ${data.total} 个新的选题建议，点击查看！`,
                     });
@@ -540,6 +556,7 @@
             } else {
                 notifBadge.style.display = 'none';
             }
+            lastNotifiedCount = data.total;
         } catch (err) { /* ignore */ }
     }
 

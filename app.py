@@ -20,7 +20,21 @@ import topic_generator
 from scheduler import scheduler
 
 app = Flask(__name__)
-app.config["JSON_SORT_KEYS"] = False
+app.json.sort_keys = False
+
+
+def _get_int_arg(name, default, max_value=None):
+    """Safely parse an integer query argument."""
+    raw = request.args.get(name)
+    try:
+        value = int(raw) if raw is not None else default
+    except (TypeError, ValueError):
+        value = default
+    if value < 0:
+        value = default
+    if max_value is not None:
+        value = min(value, max_value)
+    return value
 
 # Initialize database on startup
 models.init_db()
@@ -54,8 +68,8 @@ def get_inspirations():
     category = request.args.get("category")
     status = request.args.get("status", "active")
     search = request.args.get("search")
-    limit = min(int(request.args.get("limit", 100)), 500)
-    offset = int(request.args.get("offset", 0))
+    limit = _get_int_arg("limit", 100, max_value=500)
+    offset = _get_int_arg("offset", 0)
 
     inspirations = models.get_inspirations(
         category=category, status=status, search=search,
@@ -169,7 +183,7 @@ def get_topics():
         limit: Max results
     """
     status = request.args.get("status")
-    limit = min(int(request.args.get("limit", 50)), 200)
+    limit = _get_int_arg("limit", 50, max_value=200)
     topics = models.get_topics(status=status, limit=limit)
     total = models.count_topics(status=status)
 
