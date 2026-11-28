@@ -1,1 +1,5 @@
 flask>=3.0.0
+
+# Security: Werkzeug <3.1.9 has CVE (PYSEC-2026-4312) - safe_join allows Windows
+# device names (e.g. "NUL:") causing send_from_directory to hang on NTFS.
+werkzeug>=3.1.9
